@@ -1,5 +1,7 @@
 import { ShieldCheck, Clock3, MessageSquareCode } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { WhatsAppDirectCard } from "@/components/WhatsAppDirectCard";
 import { Reveal } from "@/components/Reveal";
 
 export function EnquirySection() {
@@ -64,9 +66,13 @@ export function EnquirySection() {
             </ul>
           </Reveal>
 
-          {/* Right form */}
+          {/* Right form or direct WhatsApp buttons */}
           <div className="lg:col-span-8">
-            <EnquiryForm compact />
+            {siteConfig.features.showEnquiryForm ? (
+              <EnquiryForm compact />
+            ) : (
+              <WhatsAppDirectCard />
+            )}
           </div>
         </div>
       </div>

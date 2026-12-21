@@ -63,12 +63,6 @@ export function EnquiryForm({
     formStartedAtRef.current = Date.now();
   }, []);
 
-  useEffect(() => {
-    if (referenceProject) {
-      setForm((prev) => ({ ...prev, referenceProject }));
-    }
-  }, [referenceProject]);
-
   const updateField = <K extends keyof EnquiryPayload>(
     key: K,
     value: EnquiryPayload[K]

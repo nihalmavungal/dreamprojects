@@ -7,9 +7,9 @@
   --color-navy-soft: #131d33;
   --color-slate-ink: #334155;
   --color-slate-muted: #64748b;
-  --color-electric: #2563eb;
-  --color-electric-hover: #1d4ed8;
-  --color-electric-soft: #eff6ff;
+  --color-electric: #ea3f47;
+  --color-electric-hover: #d12f38;
+  --color-electric-soft: #fdf2f2;
   --color-border-subtle: #e2e8f0;
   --color-border-strong: #cbd5e1;
 
@@ -58,7 +58,7 @@ body {
 
 /* Smooth focus ring for keyboard accessibility */
 :focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid #ea3f47;
   outline-offset: 2px;
 }
 

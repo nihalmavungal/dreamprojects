@@ -38,7 +38,6 @@ export function AnimatedCounter({
       }
     };
 
-    setDisplayValue(0);
     frameId = requestAnimationFrame(tick);
 
     return () => cancelAnimationFrame(frameId);

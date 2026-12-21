@@ -54,13 +54,8 @@ export function ProjectGallery({ items }: ProjectGalleryProps) {
                 Enlarge
               </span>
             </button>
-            <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-slate-ink sm:text-sm">
-              <span>{item.caption}</span>
-              {item.isPlaceholder && (
-                <span className="rounded bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-slate-muted">
-                  Illustrative Visual
-                </span>
-              )}
+            <figcaption className="px-4 py-3 text-xs text-slate-ink sm:text-sm">
+              {item.caption}
             </figcaption>
           </figure>
         ))}

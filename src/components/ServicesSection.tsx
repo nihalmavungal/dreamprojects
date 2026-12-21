@@ -45,7 +45,7 @@ export function ServicesSection() {
             const Icon = iconMap[service.icon];
             return (
               <Reveal key={service.id} delay={idx * 0.05} className="h-full">
-                <article className="group flex h-full flex-col rounded-2xl border border-border-subtle bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-electric/35 hover:shadow-[0_14px_30px_-14px_rgba(37,99,235,0.2)] sm:p-7">
+                <article className="group flex h-full flex-col rounded-2xl border border-border-subtle bg-white p-6 shadow-2xs transition-all duration-300 hover:-translate-y-1 hover:border-electric/35 hover:shadow-[0_14px_30px_-14px_rgba(234,63,71,0.18)] sm:p-7">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-electric/15 bg-electric-soft text-electric transition-colors duration-300 group-hover:bg-electric group-hover:text-white">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>

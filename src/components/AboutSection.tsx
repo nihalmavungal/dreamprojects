@@ -1,5 +1,6 @@
 "use client";
 
+import { siteConfig } from "@/config/site";
 import { Camera, Cpu, Users } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 
@@ -31,15 +32,23 @@ const mediaSlots = [
 ];
 
 export function AboutSection() {
+  const showPhotoSlots = siteConfig.features.showAboutPhotoSlots;
+
   return (
     <section
       id="about"
       className="scroll-mt-20 border-t border-border-subtle bg-surface py-20 sm:py-24 lg:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12">
+        <div
+          className={
+            showPhotoSlots
+              ? "grid items-center gap-12 lg:grid-cols-12"
+              : "mx-auto max-w-3xl text-center"
+          }
+        >
           {/* Copy column */}
-          <Reveal className="lg:col-span-5">
+          <Reveal className={showPhotoSlots ? "lg:col-span-5" : ""}>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-electric">
               About Us
             </p>
@@ -66,27 +75,35 @@ export function AboutSection() {
           </Reveal>
 
           {/* Clean upload-ready slots for real team/workshop/BTS photography */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {mediaSlots.map((slot, idx) => {
-              const Icon = slot.icon;
-              return (
-                <Reveal key={slot.id} delay={idx * 0.06} className={slot.aspect}>
-                  <div className="bg-tech-grid relative flex h-full w-full flex-col items-center justify-center rounded-2xl border border-dashed border-border-strong bg-white p-6 text-center transition-colors hover:border-electric/45">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-electric-soft text-electric">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <p className="mt-3 font-display text-sm font-semibold text-navy sm:text-base">
-                      {slot.title}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-muted">{slot.hint}</p>
-                    <code className="mt-3 rounded bg-surface px-2 py-0.5 font-mono text-[10px] text-slate-muted">
-                      {slot.pathNote}
-                    </code>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+          {showPhotoSlots && (
+            <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              {mediaSlots.map((slot, idx) => {
+                const Icon = slot.icon;
+                return (
+                  <Reveal
+                    key={slot.id}
+                    delay={idx * 0.06}
+                    className={slot.aspect}
+                  >
+                    <div className="bg-tech-grid relative flex h-full w-full flex-col items-center justify-center rounded-2xl border border-dashed border-border-strong bg-white p-6 text-center transition-colors hover:border-electric/45">
+                      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-electric-soft text-electric">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <p className="mt-3 font-display text-sm font-semibold text-navy sm:text-base">
+                        {slot.title}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-muted">
+                        {slot.hint}
+                      </p>
+                      <code className="mt-3 rounded bg-surface px-2 py-0.5 font-mono text-[10px] text-slate-muted">
+                        {slot.pathNote}
+                      </code>
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+          )}
         </div>
       </div>
     </section>

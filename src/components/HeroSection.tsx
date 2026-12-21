@@ -53,9 +53,8 @@ export function HeroSection() {
               transition={{ duration: 0.52, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
               className="mt-6 max-w-xl text-base leading-relaxed text-slate-ink sm:text-lg"
             >
-              From mini projects to final-year innovations, we help students turn
-              their ideas into working solutions through engineering expertise,
-              hands-on development and personalized mentorship.
+              Have an idea but not sure how to build it? We help you transform
+              your vision into a working project.
             </motion.p>
 
             <motion.div
@@ -133,37 +132,8 @@ export function HeroSection() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover"
                   />
-                  {/* Very subtle bottom vignette for badge legibility */}
-                  <div
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy/35 to-transparent"
-                    aria-hidden="true"
-                  />
-                  <span className="absolute bottom-3 left-3 rounded-md bg-navy/80 px-2.5 py-1 font-mono text-[10px] font-medium tracking-wide text-white backdrop-blur-sm">
-                    PCB · MCU · 3D ENCLOSURE
-                  </span>
                 </div>
               </div>
-
-              {/* Subtle floating telemetry chip (top-left on desktop) */}
-              <motion.div
-                animate={{ y: [0, -5, 0] }}
-                transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute -left-4 top-14 hidden rounded-xl border border-border-subtle bg-white px-3.5 py-2.5 shadow-lg shadow-navy/10 sm:block"
-              >
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-electric-soft text-electric">
-                    <Cpu className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div className="leading-tight">
-                    <p className="font-mono text-[10px] font-medium uppercase tracking-wider text-slate-muted">
-                      Hardware Stack
-                    </p>
-                    <p className="text-xs font-semibold text-navy">
-                      ESP32 · STM32 · RPi
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
 
               {/* Subtle floating firmware snippet card (bottom-right on desktop) */}
               <motion.div
@@ -177,14 +147,14 @@ export function HeroSection() {
                 className="absolute -bottom-5 -right-2 hidden w-60 rounded-xl border border-navy/10 bg-navy p-3.5 shadow-xl shadow-navy/20 sm:block lg:-right-5"
               >
                 <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-1.5">
-                  <span className="font-mono text-[10px] text-blue-300">
+                  <span className="font-mono text-[10px] text-[#FCA5A5]">
                     sensor_node.ino
                   </span>
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                 </div>
                 <pre className="font-mono text-[10px] leading-relaxed text-slate-300">
                   <code>
-                    <span className="text-blue-400">void</span> loop() &#123;{"\n"}
+                    <span className="text-[#F26C72]">void</span> loop() &#123;{"\n"}
                     {"  "}val = readSensor();{"\n"}
                     {"  "}oled.print(val);{"\n"}
                     {"  "}sendTelemetry(val);{"\n"}

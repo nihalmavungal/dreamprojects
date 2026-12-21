@@ -1,27 +1,14 @@
 "use client";
 
-import {
-  BookOpen,
-  CalendarCheck,
-  Layers,
-  LifeBuoy,
-  Receipt,
-  Sliders,
-  UserCheck,
-  Wrench,
-} from "lucide-react";
+import { Layers, Receipt, Sliders, UserCheck } from "lucide-react";
 import { benefits, type BenefitItem } from "@/data/content";
 import { Reveal } from "@/components/Reveal";
 
 const iconMap: Record<BenefitItem["icon"], typeof UserCheck> = {
   "user-check": UserCheck,
-  wrench: Wrench,
   sliders: Sliders,
   receipt: Receipt,
   layers: Layers,
-  "book-open": BookOpen,
-  "calendar-check": CalendarCheck,
-  "life-buoy": LifeBuoy,
 };
 
 export function WhyChooseSection() {
@@ -37,20 +24,6 @@ export function WhyChooseSection() {
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-navy sm:text-4xl">
               More Than Just Project Development
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-slate-ink">
-              We believe engineering projects should build your capability, not
-              just satisfy a submission checklist. You actively participate,
-              explore real circuits and code, and understand how every piece
-              works before presentation day.
-            </p>
-
-            <div className="mt-6 rounded-xl border border-electric/20 bg-electric-soft/70 p-4">
-              <p className="text-sm font-medium leading-relaxed text-navy">
-                Our goal: you finish with both a working prototype{" "}
-                <span className="font-semibold text-electric">and</span> the
-                technical confidence to explain every decision behind it.
-              </p>
-            </div>
           </Reveal>
 
           {/* Benefits grid */}

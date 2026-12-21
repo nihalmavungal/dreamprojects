@@ -17,7 +17,7 @@ export function FinalCtaSection() {
       />
 
       <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-blue-400">
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#F26C72]">
           Start Building
         </p>
         <h2 className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -44,7 +44,7 @@ export function FinalCtaSection() {
               rel="noopener noreferrer"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-all hover:border-white/35 hover:bg-white/10 sm:w-auto sm:text-base"
             >
-              <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 text-[#F26C72]" aria-hidden="true" />
               Chat on WhatsApp
             </a>
           ) : (
@@ -52,7 +52,7 @@ export function FinalCtaSection() {
               href="/contact"
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition-all hover:border-white/35 hover:bg-white/10 sm:w-auto sm:text-base"
             >
-              <MessageCircle className="h-4 w-4 text-blue-300" aria-hidden="true" />
+              <MessageCircle className="h-4 w-4 text-[#FCA5A5]" aria-hidden="true" />
               Chat on WhatsApp
             </Link>
           )}

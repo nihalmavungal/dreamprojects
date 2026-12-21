@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+
+const emptySubscribe = () => () => {};
 
 export function CurrentYear() {
-  const [year, setYear] = useState<string>("2026");
-
-  useEffect(() => {
-    setYear(String(new Date().getFullYear()));
-  }, []);
+  const year = useSyncExternalStore(
+    emptySubscribe,
+    () => String(new Date().getFullYear()),
+    () => "2026"
+  );
 
   return <>{year}</>;
 }

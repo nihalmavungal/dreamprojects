@@ -138,15 +138,7 @@ export interface BenefitItem {
   id: string;
   title: string;
   description: string;
-  icon:
-    | "user-check"
-    | "wrench"
-    | "sliders"
-    | "receipt"
-    | "layers"
-    | "book-open"
-    | "calendar-check"
-    | "life-buoy";
+  icon: "user-check" | "sliders" | "receipt" | "layers";
 }
 
 export const benefits: BenefitItem[] = [
@@ -156,13 +148,6 @@ export const benefits: BenefitItem[] = [
     description:
       "Direct online sessions tailored to your pace and academic background.",
     icon: "user-check",
-  },
-  {
-    id: "practical",
-    title: "Practical engineering experience",
-    description:
-      "Build real circuits, firmware, and software instead of relying on theory alone.",
-    icon: "wrench",
   },
   {
     id: "customized",
@@ -184,27 +169,6 @@ export const benefits: BenefitItem[] = [
     description:
       "Seamless integration across microcontrollers, PCBs, mobile apps, web dashboards, and AI.",
     icon: "layers",
-  },
-  {
-    id: "concept-focused",
-    title: "Concept-focused learning",
-    description:
-      "We walk you through the why behind every circuit, library, and algorithm.",
-    icon: "book-open",
-  },
-  {
-    id: "deadline-oriented",
-    title: "Deadline-oriented development",
-    description:
-      "Structured milestones aligned with your college reviews and demo schedule.",
-    icon: "calendar-check",
-  },
-  {
-    id: "troubleshooting",
-    title: "Technical troubleshooting support",
-    description:
-      "Hands-on debugging help when sensors, code, or power stages behave unexpectedly.",
-    icon: "life-buoy",
   },
 ];
 

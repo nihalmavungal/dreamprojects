@@ -11,7 +11,8 @@ import { Logo } from "@/components/Logo";
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
+  const mobileOpen = mobileOpenPath !== null && mobileOpenPath === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -21,13 +22,9 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!mobileOpen) return;
     const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") setMobileOpenPath(null);
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
@@ -87,7 +84,7 @@ export function Navbar() {
         {/* Mobile menu toggle */}
         <button
           type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
+          onClick={() => setMobileOpenPath(mobileOpen ? null : pathname)}
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -120,7 +117,7 @@ export function Navbar() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => setMobileOpenPath(null)}
                     className={`block rounded-lg px-3.5 py-2.5 text-base font-medium transition-colors ${
                       active
                         ? "bg-electric-soft text-electric"
@@ -134,7 +131,7 @@ export function Navbar() {
               <div className="pt-3">
                 <Link
                   href="/contact"
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setMobileOpenPath(null)}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-electric px-4 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-electric-hover"
                 >
                   Discuss Your Project

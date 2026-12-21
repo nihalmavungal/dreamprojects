@@ -10,6 +10,33 @@
 export const siteConfig = {
   name: "Dream Projects",
   tagline: "Dream. Design. Develop.",
+  /**
+   * Feature flags to temporarily show/hide sections for the base launch.
+   * Set any flag back to `true` to restore the original section immediately.
+   */
+  features: {
+    showEnquiryForm: false,
+    showAboutPhotoSlots: false,
+    showProjectDetails: false,
+    showFaq: false,
+  },
+  /**
+   * Direct WhatsApp contacts shown when messaging us directly.
+   */
+  whatsappContacts: [
+    {
+      name: "Nihal",
+      number: "917034862055",
+      display: "+91 70348 62055",
+      url: "https://wa.me/917034862055",
+    },
+    {
+      name: "Ashik",
+      number: "917034057252",
+      display: "+91 70340 57252",
+      url: "https://wa.me/917034057252",
+    },
+  ],
   shortDescription:
     "An engineering project development and technical mentorship studio helping college students turn ideas into working hardware, software, IoT, and AI prototypes.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(

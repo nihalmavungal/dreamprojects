@@ -1,39 +1,22 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import {
-  PROJECT_FILTERS,
-  projects,
-  type ProjectFilter,
-} from "@/data/projects";
+import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 
 interface ProjectPortfolioProps {
   showHeading?: boolean;
   showViewAllLink?: boolean;
-  initialFilter?: ProjectFilter;
   id?: string;
 }
 
 export function ProjectPortfolio({
   showHeading = true,
   showViewAllLink = false,
-  initialFilter = "All Projects",
   id = "projects",
 }: ProjectPortfolioProps) {
-  const [activeFilter, setActiveFilter] = useState<ProjectFilter>(initialFilter);
-
-  const filteredProjects =
-    activeFilter === "All Projects"
-      ? projects
-      : projects.filter((project) =>
-          project.categories.includes(activeFilter)
-        );
-
   return (
     <section
       id={id}
@@ -67,86 +50,14 @@ export function ProjectPortfolio({
           )}
         </div>
 
-        {/* Filter bar */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="mt-10 flex flex-wrap gap-2"
-        >
-          {PROJECT_FILTERS.map((filter) => {
-            const isSelected = activeFilter === filter;
-            return (
-              <button
-                key={filter}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveFilter(filter)}
-                className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
-                  isSelected
-                    ? "text-white"
-                    : "border border-border-subtle bg-surface text-slate-ink hover:border-border-strong hover:text-navy"
-                }`}
-              >
-                {isSelected && (
-                  <motion.span
-                    layoutId={`portfolio-filter-${id}`}
-                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-lg bg-navy shadow-xs"
-                    aria-hidden="true"
-                  />
-                )}
-                <span className="relative z-10">{filter}</span>
-              </button>
-            );
-          })}
-        </div>
-
         {/* Portfolio grid */}
-        <motion.div
-          layout
-          className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project) => (
-              <motion.div
-                key={project.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full"
-              >
-                <ProjectCard project={project} />
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </motion.div>
-
-        {filteredProjects.length === 0 && (
-          <div className="mt-8 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-12 text-center">
-            <p className="text-base font-medium text-navy">
-              No projects listed under &ldquo;{activeFilter}&rdquo; yet.
-            </p>
-            <p className="mt-1.5 text-sm text-slate-muted">
-              We build custom {activeFilter} projects on request. Reach out with
-              your idea!
-            </p>
-            <Link
-              href="/contact"
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-electric px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-electric-hover"
-            >
-              Discuss a {activeFilter} Project
-            </Link>
-          </div>
-        )}
-
-        <p className="mt-8 text-xs text-slate-muted">
-          Note: Entries marked <span className="font-medium text-slate-ink">Concept Visual</span>{" "}
-          use illustrative prototype photographs while final workshop photos are
-          being added.
-        </p>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project, idx) => (
+            <Reveal key={project.slug} delay={idx * 0.04} className="h-full">
+              <ProjectCard project={project} />
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
