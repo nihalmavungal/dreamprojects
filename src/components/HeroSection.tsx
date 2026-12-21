@@ -23,16 +23,13 @@ export function HeroSection() {
           {/* Headline & intro copy (top on mobile, top-left on desktop) */}
           <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 rounded-full border border-electric/20 bg-white px-3.5 py-1.5 shadow-xs"
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-3"
             >
-              <span className="relative flex h-2 w-2" aria-hidden="true">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-electric opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-electric" />
-              </span>
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-electric sm:text-xs">
+              <span className="h-[2px] w-8 bg-electric" aria-hidden="true" />
+              <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-navy/75 sm:text-xs">
                 Engineering Ideas Into Reality
               </span>
             </motion.div>
