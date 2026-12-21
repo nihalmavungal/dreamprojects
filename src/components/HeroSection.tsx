@@ -19,9 +19,9 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:px-8 lg:pb-24 lg:pt-20">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Copy column */}
-          <div className="lg:col-span-6">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
+          {/* Headline & intro copy (top on mobile, top-left on desktop) */}
+          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -51,58 +51,15 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.52, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-slate-ink sm:text-lg"
+              className="mt-5 max-w-xl text-base leading-relaxed text-slate-ink sm:mt-6 sm:text-lg"
             >
               Have an idea but not sure how to build it? We help you transform
               your vision into a working project.
             </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.52, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
-            >
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-electric px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-electric/25 transition-all hover:bg-electric-hover hover:shadow-md hover:shadow-electric/30 active:scale-[0.98] sm:text-base"
-              >
-                Discuss Your Project
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/projects"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong bg-white px-6 py-3.5 text-sm font-semibold text-navy shadow-2xs transition-all hover:border-navy/30 hover:bg-surface sm:text-base"
-              >
-                <Compass className="h-4 w-4 text-electric" aria-hidden="true" />
-                Explore Our Work
-              </Link>
-            </motion.div>
-
-            {/* Quick discipline strip */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.34 }}
-              className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border-subtle pt-6 text-xs font-medium text-slate-muted"
-            >
-              <span className="inline-flex items-center gap-1.5">
-                <Cpu className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
-                Embedded &amp; PCB
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Radio className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
-                IoT &amp; Robotics
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
-                Web, Apps &amp; AI/ML
-              </span>
-            </motion.div>
           </div>
 
-          {/* Engineering visual composition */}
-          <div className="lg:col-span-6">
+          {/* Engineering visual composition (above buttons on mobile, right column on desktop) */}
+          <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
             <motion.div
               initial={{ opacity: 0, y: 20, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -162,6 +119,52 @@ export function HeroSection() {
                   </code>
                 </pre>
               </motion.div>
+            </motion.div>
+          </div>
+
+          {/* CTA buttons & quick discipline strip (below image on mobile, bottom-left on desktop) */}
+          <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.52, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8"
+            >
+              <Link
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-electric px-6 py-3.5 text-sm font-semibold text-white shadow-sm shadow-electric/25 transition-all hover:bg-electric-hover hover:shadow-md hover:shadow-electric/30 active:scale-[0.98] sm:text-base"
+              >
+                Discuss Your Project
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/projects"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-strong bg-white px-6 py-3.5 text-sm font-semibold text-navy shadow-2xs transition-all hover:border-navy/30 hover:bg-surface sm:text-base"
+              >
+                <Compass className="h-4 w-4 text-electric" aria-hidden="true" />
+                Explore Our Work
+              </Link>
+            </motion.div>
+
+            {/* Quick discipline strip */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.34 }}
+              className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border-subtle pt-6 text-xs font-medium text-slate-muted lg:mt-10"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <Cpu className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
+                Embedded &amp; PCB
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Radio className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
+                IoT &amp; Robotics
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Terminal className="h-3.5 w-3.5 text-electric" aria-hidden="true" />
+                Web, Apps &amp; AI/ML
+              </span>
             </motion.div>
           </div>
         </div>
