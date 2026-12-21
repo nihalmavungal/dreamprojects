@@ -22,8 +22,8 @@ export function Reveal({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.5,
-        delay,
+        duration: 0.38,
+        delay: Math.min(delay, 0.16),
         ease: [0.22, 1, 0.36, 1],
       }}
       className={className}

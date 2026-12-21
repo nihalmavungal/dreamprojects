@@ -62,6 +62,20 @@ body {
   outline-offset: 2px;
 }
 
+/* Lightweight GPU-only loading progress bar */
+@keyframes dp-progress-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.dp-loader-bar {
+  animation: dp-progress-sweep 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* Reduced motion safety */
 @media (prefers-reduced-motion: reduce) {
   html {

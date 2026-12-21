@@ -61,9 +61,9 @@ export function HeroSection() {
           {/* Engineering visual composition (above buttons on mobile, right column on desktop) */}
           <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
             <motion.div
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ y: 12 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
               {/* Main hardware workbench frame */}
@@ -86,7 +86,9 @@ export function HeroSection() {
                     alt="Hardware engineering workbench featuring a custom microcontroller PCB, OLED display, rotary encoder, digital calipers, and 3D-printed enclosure"
                     fill
                     priority
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    fetchPriority="high"
+                    quality={78}
+                    sizes="(max-width: 1024px) 94vw, 48vw"
                     className="object-cover"
                   />
                 </div>

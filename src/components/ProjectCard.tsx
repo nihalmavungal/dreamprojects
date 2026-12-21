@@ -17,7 +17,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
         src={project.coverImage}
         alt={project.coverAlt}
         fill
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        loading="lazy"
+        decoding="async"
+        quality={72}
+        sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 31vw"
         className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
       />
       <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between gap-2 p-3">
